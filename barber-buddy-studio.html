@@ -1,0 +1,140 @@
+<!DOCTYPE html><html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta property="og:title" content="Barber Buddy Studio — Booking Online"><meta property="og:description" content="Lihat layanan, pilih barber & jam, booking langsung lewat WhatsApp. Villa Bogor Indah, Bogor."><meta property="og:type" content="website"><meta property="og:image" content="banner.jpg"><meta name="description" content="Website booking Barber Buddy Studio, Villa Bogor Indah, Bogor.">
+<title>Barber Buddy Studio — Booking Online</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}body{font-family:Inter,system-ui,sans-serif;background:#0e0d0b;color:#f3ede2;line-height:1.6;padding-bottom:74px}
+nav{position:sticky;top:0;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:14px 22px;background:rgba(14,13,11,.94);backdrop-filter:blur(8px);border-bottom:1px solid #2a251c}
+.logo{font-family:"Playfair Display",serif;font-size:19px;white-space:nowrap}.logo span{color:#c9a45c}
+.links a{color:#f3ede2;text-decoration:none;font-size:14px;margin-left:20px;opacity:.88}.links a:hover{color:#c9a45c}
+.burger{display:none;background:none;border:1px solid #c9a45c;color:#c9a45c;border-radius:10px;padding:8px 12px;font-size:18px;cursor:pointer}
+@media(max-width:760px){.links{display:none;position:absolute;top:60px;right:14px;background:#191612;border:1px solid #2c2619;border-radius:14px;padding:14px 18px;flex-direction:column;gap:12px}.links.open{display:flex}.links a{margin:0}.burger{display:block}}
+.hero{padding:110px 22px 84px;text-align:center;background:linear-gradient(rgba(10,9,7,.66),rgba(10,9,7,.9)),url('https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=1600&q=80&auto=format&fit=crop') center/cover}
+.badge{display:inline-block;padding:6px 16px;border:1px solid #c9a45c;border-radius:999px;color:#e8cf96;font-size:12px;letter-spacing:2px;text-transform:uppercase;background:rgba(0,0,0,.35)}
+h1{font-family:"Playfair Display",serif;font-size:clamp(38px,7vw,64px);margin:20px 0 12px;line-height:1.12}
+.hero p{max-width:580px;margin:auto;opacity:.92}
+.btns{margin-top:30px;display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.cta{padding:14px 30px;border-radius:999px;background:#c9a45c;color:#171207;font-weight:700;text-decoration:none;border:0;cursor:pointer;font-size:16px}
+.cta.ghost{background:transparent;color:#f3ede2;border:1px solid #c9a45c}
+.cta:hover{filter:brightness(1.08)}
+.wrap{max-width:1040px;margin:auto;padding:30px 20px}
+h2{font-family:"Playfair Display",serif;font-size:32px;text-align:center;margin:34px 0 6px}
+.sub{text-align:center;opacity:.75;margin-bottom:26px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+.card{background:#191612;border:1px solid #2c2619;border-radius:18px;overflow:hidden;transition:.2s}
+.card:hover{border-color:#c9a45c;transform:translateY(-3px)}
+.card img{width:100%;height:170px;object-fit:cover;display:block}
+.card .in{padding:20px}.card h3{font-size:18px}.price{color:#c9a45c;font-weight:700;font-size:20px}
+.dur{font-size:13px;opacity:.7}.card p{opacity:.78;font-size:14px;margin-top:6px}
+.card button{margin-top:16px;width:100%;padding:11px;border:1px solid #c9a45c;border-radius:999px;background:transparent;color:#c9a45c;font-weight:600;cursor:pointer}
+.card button:hover{background:#c9a45c;color:#171207}
+.gal{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.gal img{width:100%;height:230px;object-fit:cover;border-radius:18px;display:block}
+.banner{width:100%;border-radius:18px;margin-bottom:16px;display:block}
+.info{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.info .card{padding:24px;text-align:center}
+form{background:#191612;border:1px solid #2c2619;border-radius:20px;padding:28px;display:grid;gap:14px;max-width:580px;margin:auto}
+label{font-size:13px;opacity:.85}
+input,select{padding:13px 14px;border-radius:12px;border:1px solid #3a3323;background:#100e0b;color:#f3ede2;width:100%;font-size:15px}
+.times{display:flex;flex-wrap:wrap;gap:8px}
+.times button{padding:9px 14px;border-radius:999px;border:1px solid #3a3323;background:#100e0b;color:#f3ede2;cursor:pointer}
+.times button.sel{background:#c9a45c;color:#171207;font-weight:700;border-color:#c9a45c}
+.times button:disabled{opacity:.35;text-decoration:line-through;cursor:not-allowed}
+#hasil{white-space:pre-wrap;background:#12271a;border:1px solid #1f4d30;padding:16px;border-radius:12px;display:none}
+small{opacity:.65;text-align:center}
+iframe.map{width:100%;height:300px;border:0;border-radius:18px}
+footer{text-align:center;padding:36px 20px;opacity:.7;font-size:13px;border-top:1px solid #2a251c;margin-top:34px}
+.sticky{position:fixed;left:14px;right:14px;bottom:14px;z-index:20;text-align:center;padding:15px;border-radius:999px;background:#25d366;color:#fff;font-weight:700;text-decoration:none;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+@media(min-width:761px){.sticky{left:auto;right:22px;padding:14px 26px}body{padding-bottom:0}}
+</style></head><body>
+<nav><div class="logo">Barber <span>Buddy</span> Studio</div>
+<button class="burger" onclick="document.querySelector('.links').classList.toggle('open')" aria-label="Menu">☰</button>
+<div class="links"><a href="#layanan">Layanan</a><a href="#barber">Barber</a><a href="#galeri">Galeri</a><a href="#info">Info</a><a href="#booking">Booking</a></div></nav>
+<header class="hero"><span class="badge">Premium Barbershop · Villa Bogor Indah, Bogor</span>
+<h1>Tampil Rapi,<br>Tanpa Antre Lama</h1>
+<p>Lihat layanan, pilih barber dan jam yang cocok, lalu booking langsung lewat WhatsApp. Datang tinggal duduk, langsung dicukur.</p>
+<div class="btns"><a class="cta" href="#booking">Book Appointment</a><a class="cta ghost" href="#layanan">View Services</a></div></header>
+<div class="wrap">
+<h2 id="layanan">Layanan Kami</h2><p class="sub">Harga demo — diganti persis daftar harga asli Barber Buddy Studio.</p>
+<div class="grid" id="grid"></div>
+<h2 id="barber">Tim Barber</h2><p class="sub">Profil contoh untuk demo — diganti nama, foto, dan keahlian barber asli.</p>
+<div class="grid" id="barbers"></div>
+<h2 id="galeri">Galeri</h2><p class="sub">Suasana &amp; hasil cukur (foto contoh, diganti foto asli bisnis).</p>
+<img class="banner" src="banner.jpg" alt="Banner Barber Buddy Studio">
+<div class="gal">
+<img src="https://images.unsplash.com/photo-1585747860715-2ba37e788b70?w=800&q=80&auto=format&fit=crop" alt="Interior barbershop">
+<img src="https://images.unsplash.com/photo-1599351431202-1e0f0137899a?w=800&q=80&auto=format&fit=crop" alt="Proses cukur fade">
+<img src="https://images.unsplash.com/photo-1622286342621-4bd786c2447c?w=800&q=80&auto=format&fit=crop" alt="Peralatan barber">
+<img src="https://images.unsplash.com/photo-1621605815971-fbc98d665033?w=800&q=80&auto=format&fit=crop" alt="Beard grooming">
+</div>
+<h2>What Our Clients Say</h2><p class="sub">Contoh tampilan review demo — diganti review asli terverifikasi bisnis.</p>
+<div class="info">
+<div class="card"><p>⭐⭐⭐⭐⭐</p><p>“Contoh review demo.”</p><p><b>— Pelanggan (demo)</b></p></div>
+<div class="card"><p>⭐⭐⭐⭐⭐</p><p>“Contoh review demo.”</p><p><b>— Pelanggan (demo)</b></p></div>
+<div class="card"><p>⭐⭐⭐⭐⭐</p><p>“Contoh review demo.”</p><p><b>— Pelanggan (demo)</b></p></div>
+</div>
+<h2 id="info">Jam, Lokasi &amp; Kontak</h2><p class="sub">Sesuai listing bisnis.</p>
+<div class="info">
+<div class="card"><h3>🕐 Jam Buka</h3><p>Senin–Kamis, Sabtu 10.00–21.00<br>Jumat mulai 13.00</p></div>
+<div class="card"><h3>📍 Alamat</h3><p>Jl. Villa Bogor Indah, Bogor, Jawa Barat</p></div>
+<div class="card"><h3>💬 WhatsApp</h3><p>Booking lewat form di bawah, pesan tersusun otomatis.</p></div>
+</div>
+<div style="margin-top:18px"><iframe class="map" loading="lazy" src="https://www.google.com/maps?q=Barber+Buddy+Studio+Villa+Bogor+Indah&output=embed" title="Peta Barber Buddy Studio"></iframe></div>
+<h2 id="booking">Booking Appointment</h2><p class="sub">Mode demo: booking tersimpan di perangkat ini, konfirmasi final lewat WhatsApp.</p>
+<form id="f">
+<div><label>Layanan</label><select id="layananSel" required></select></div>
+<div><label>Pilih barber</label><select id="barberSel" required></select></div>
+<div><label>Tanggal</label><input id="tanggal" type="date" required></div>
+<div><label>Jam tersedia</label><div class="times" id="times"></div></div>
+<div><label>Nama pelanggan</label><input id="nama" placeholder="Nama kamu" required></div>
+<div><label>Nomor WhatsApp pelanggan</label><input id="wa" placeholder="08xxxxxxxxxx" inputmode="tel" required></div>
+<button class="cta" style="width:100%">Konfirmasi Booking</button>
+<div id="hasil"></div>
+<small>Demo website oleh Mardiansyah Digital. Harga, foto, dan profil barber contoh — diganti data asli bisnis bila lanjut.</small>
+</form></div>
+<footer><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:20px;text-align:left;max-width:1040px;margin:auto">
+<div><b style="color:#c9a45c">BARBER BUDDY STUDIO</b><br>Look Good. Feel Great.</div>
+<div><b>Quick Links</b><br><a href="#layanan" style="color:inherit">Services</a> · <a href="#barber" style="color:inherit">Our Team</a><br><a href="#galeri" style="color:inherit">Gallery</a> · <a href="#booking" style="color:inherit">Book Appointment</a></div>
+<div><b>Contact</b><br>Villa Bogor Indah, Bogor<br>Booking via WhatsApp</div>
+<div><b>Opening Hours</b><br>Senin–Sabtu 10.00–21.00<br>Jumat mulai 13.00</div>
+</div><br>© 2026 Barber Buddy Studio · Demo website</footer>
+<a class="sticky" href="#booking">💬 Booking via WhatsApp</a>
+<script>
+const L=[
+["Classic Haircut","Rp35.000","±30 menit","Potongan klasik rapi, finishing bersih.","https://images.unsplash.com/photo-1599351431202-1e0f0137899a?w=800&q=80&auto=format&fit=crop"],
+["Skin Fade","Rp40.000","±45 menit","Fade halus gradasi bersih, gaya modern.","https://images.unsplash.com/photo-1622286342621-4bd786c2447c?w=800&q=80&auto=format&fit=crop"],
+["Premium Grooming","Rp60.000","±75 menit","Cukur, cuci, shaving, styling lengkap.","https://images.unsplash.com/photo-1585747860715-2ba37e788b70?w=800&q=80&auto=format&fit=crop"],
+["Cukur Dewasa","Rp35.000","±30 menit","Potongan rapi sesuai gaya kamu, finishing bersih.","https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=800&q=80&auto=format&fit=crop"],
+["Cukur Anak","Rp25.000","±25 menit","Sabar dan aman untuk anak, hasil tetap rapi.","https://images.unsplash.com/photo-1599351431202-1e0f0137899a?w=800&q=80&auto=format&fit=crop"],
+["Cukur + Cuci","Rp45.000","±45 menit","Cukur plus cuci rambut, pulang segar maksimal.","https://images.unsplash.com/photo-1585747860715-2ba37e788b70?w=800&q=80&auto=format&fit=crop"],
+["Shaving / Beard Trim","Rp20.000","±20 menit","Rapikan janggut dan kumis biar makin tegas.","https://images.unsplash.com/photo-1621605815971-fbc98d665033?w=800&q=80&auto=format&fit=crop"]];
+const B=[
+["Barber 1 (contoh)","Fade & classic cut","Profil contoh — diganti barber asli","https://images.unsplash.com/photo-1622286342621-4bd786c2447c?w=800&q=80&auto=format&fit=crop"],
+["Barber 2 (contoh)","Beard grooming","Profil contoh — diganti barber asli","https://images.unsplash.com/photo-1599351431202-1e0f0137899a?w=800&q=80&auto=format&fit=crop"],
+["Siapa saja yang kosong","Paling cepat dilayani","Tanpa pilih barber tertentu","https://images.unsplash.com/photo-1585747860715-2ba37e788b70?w=800&q=80&auto=format&fit=crop"]];
+grid.innerHTML=L.map(x=>`<div class="card"><img src="${x[4]}" alt="${x[0]}"><div class="in"><h3>${x[0]}</h3><div class="price">${x[1]}</div><div class="dur">⏱ ${x[2]} · harga demo</div><p>${x[3]}</p><button onclick="layananSel.value='${x[0]}';document.getElementById('booking').scrollIntoView({behavior:'smooth'})">Booking Layanan Ini</button></div></div>`).join("");
+barbers.innerHTML=B.map(x=>`<div class="card"><img src="${x[3]}" alt="${x[0]}"><div class="in"><h3>${x[0]}</h3><p><b>${x[1]}</b><br>${x[2]}</p><button onclick="barberSel.value='${x[0]}';document.getElementById('booking').scrollIntoView({behavior:'smooth'})">Pilih Barber Ini</button></div></div>`).join("");
+layananSel.innerHTML=L.map(x=>`<option>${x[0]}</option>`).join("");
+barberSel.innerHTML=B.map(x=>`<option>${x[0]}</option>`).join("");
+const JAM=["10.00","11.00","12.00","13.00","14.00","15.00","16.00","17.00","18.00","19.00","20.00"];
+let jamSel="";
+const key=()=>"bb-bookings";
+const load=()=>JSON.parse(localStorage.getItem(key())||"[]");
+function renderTimes(){
+  const taken=load().filter(b=>b.tanggal===tanggal.value&&b.barber===barberSel.value).map(b=>b.jam);
+  times.innerHTML=JAM.map(j=>`<button type="button" ${taken.includes(j)?"disabled":""} class="${j===jamSel?"sel":""}" onclick="jamSel='${j}';renderTimes()">${j}</button>`).join("");
+}
+tanggal.min=new Date().toISOString().slice(0,10);tanggal.value=tanggal.min;
+tanggal.onchange=()=>{jamSel="";renderTimes()};barberSel.onchange=()=>{jamSel="";renderTimes()};
+renderTimes();
+f.onsubmit=e=>{e.preventDefault();
+  if(!jamSel){alert("Pilih jam dulu ya.");return}
+  const all=load();
+  if(all.some(b=>b.tanggal===tanggal.value&&b.barber===barberSel.value&&b.jam===jamSel)){alert("Jam itu baru saja terisi, pilih jam lain.");renderTimes();return}
+  const bk={layanan:layananSel.value,barber:barberSel.value,tanggal:tanggal.value,jam:jamSel,nama:nama.value,wa:wa.value};
+  all.push(bk);localStorage.setItem(key(),JSON.stringify(all));
+  hasil.style.display="block";
+  hasil.textContent=`✅ Booking demo tersimpan.\nHalo Barber Buddy Studio, saya ${bk.nama}. Mau booking ${bk.layanan} dengan ${bk.barber}, tanggal ${bk.tanggal} jam ${bk.jam}. Masih tersedia kak?`;
+  renderTimes();
+};
+</script></body></html>
