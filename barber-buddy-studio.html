@@ -1,0 +1,26 @@
+<!DOCTYPE html><html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta property="og:title" content="Barber Buddy Studio — Booking Online"><meta property="og:description" content="Lihat layanan, pilih jam, booking langsung lewat WhatsApp. Villa Bogor Indah, Bogor."><meta property="og:type" content="website"><meta name="description" content="Demo booking online Barber Buddy Studio, Villa Bogor Indah, Bogor."><title>Barber Buddy Studio — Demo Booking Online</title><style>
+*{box-sizing:border-box;margin:0}body{font-family:system-ui,sans-serif;background:#111;color:#f5f0e8}
+header{padding:36px 20px;text-align:center;background:linear-gradient(160deg,#1d1d1d,#3a2a18)}
+h1{font-size:28px}header p{opacity:.85;margin-top:8px}.wrap{max-width:760px;margin:auto;padding:20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.card{background:#1e1e1e;border:1px solid #333;border-radius:16px;padding:18px}.card button,.cta{margin-top:12px;width:100%;padding:12px;border:0;border-radius:12px;background:#25d366;color:#fff;font-weight:700;cursor:pointer}
+form{background:#1e1e1e;border-radius:16px;padding:18px;margin-top:18px;display:grid;gap:10px}
+input,select{padding:12px;border-radius:10px;border:1px solid #444;background:#111;color:#fff;width:100%}
+small{opacity:.7}#hasil{white-space:pre-wrap;background:#0b2e1a;padding:14px;border-radius:12px;display:none}
+footer{text-align:center;padding:24px;opacity:.7;font-size:13px}</style></head><body>
+<header><h1>✂️ Barber Buddy Studio</h1><p>Villa Bogor Indah, Bogor · Jumat mulai 13.00 — jam lain sesuai listing</p><p>Lihat layanan, pilih jam, booking langsung lewat WhatsApp — tanpa antre tanya-tanya dulu.</p></header>
+<div class="wrap"><div class="grid" id="grid"></div>
+<form id="f"><h2>Booking cepat</h2>
+<input id="nama" placeholder="Nama pelanggan" required>
+<select id="layanan"></select>
+<input id="jam" type="time" required>
+<button class="cta">Buat pesan booking WhatsApp</button>
+<div id="hasil"></div><small>Demo gratis oleh Mardiansyah. Layanan &amp; harga di bawah contoh — diganti persis daftar asli bisnis. Tanpa biaya API.</small></form></div>
+<footer>Demo halaman booking barber — website + WhatsApp untuk bisnis lokal Bogor.</footer>
+<script>
+const L=[["Cukur Dewasa","contoh Rp35rb"],["Cukur Anak","contoh Rp25rb"],["Cukur + Cuci","contoh Rp45rb"],["Shaving / Beard Trim","contoh Rp20rb"]];
+grid.innerHTML=L.map(x=>`<div class="card"><h3>${x[0]}</h3><p>${x[1]}</p><button onclick="layanan.value='${x[0]}';f.scrollIntoView({behavior:'smooth'})">Pilih & booking</button></div>`).join("");
+layanan.innerHTML=L.map(x=>`<option>${x[0]}</option>`).join("");
+f.onsubmit=e=>{e.preventDefault();hasil.style.display="block";hasil.textContent=`Halo Barber Buddy Studio, saya ${nama.value}. Mau booking ${layanan.value} jam ${jam.value}. Masih tersedia kak?`;};
+</script></body></html>
